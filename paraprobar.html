@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA SOLAR - Fichas Planetarias</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+    </header>
+    <section id="lista-jugadores">
+    </section>
+
+    <script>
+        const header = document.querySelector("header");
+        const listaJugadores = document.getElementById("lista-jugadores");
+        
+        const url = 'planetas.json'; 
+        fetch(url)
+            .then(respuesta => {
+              
+                if (!respuesta.ok) {
+                    throw new Error(`Error HTTP: ${respuesta.status}. No se encontró el archivo ${url}.`);
+                }
+                
+                return respuesta.json();
+            })
+            .then(datosJSON => {
+               
+                mostrarDatos(datosJSON);
+            })
+            .catch(error => {
+             
+                console.error("No se pudo cargar el JSON:", error);
+                header.innerHTML = `<h1>Error al cargar los datos: ${error.message}</h1>`;
+            });
+        
+     
+        function mostrarDatos(jsonObj) {
+            
+        
+            const miH1 = document.createElement('h1');
+            miH1.textContent = jsonObj['planeta'] + " - FICHAS";
+            header.appendChild(miH1);
+
+            const miembros = jsonObj['Lista']; 
+
+            miembros.forEach(planeta => {
+                const card = document.createElement('div');
+                card.classList.add('jugador-card'); 
+
+           
+                const nombreH3 = document.createElement('h3');
+                nombreH3.textContent = planeta.nombre;
+                card.appendChild(nombreH3);
+
+           
+                const radioP = document.createElement('p');
+                radioP.innerHTML = `<strong>Radio (km x $10^3$):</strong> <span class="num-destacado">${planeta.radio}</span>`;
+                card.appendChild(radioP);
+                
+             
+                const numeroP = document.createElement('p');
+                numeroP.innerHTML = `<strong>Número de Orden:</strong> ${planeta.numero}`;
+                card.appendChild(numeroP);
+
+             
+                card.innerHTML += `<p><strong>Tipo:</strong> ${planeta.tipo}</p>`;
+                card.innerHTML += `<p><strong>Dato Curioso:</strong> <em>${planeta.caracteristica_especial}</em></p>`;
+
+
+              
+                const anillosP = document.createElement('p');
+                let textoAnillos = planeta['tiene anillos'] ? 
+                                    `<span class="anillos-si">Sí, tiene anillos 💍</span>` : 
+                                    `No tiene anillos`;
+                anillosP.innerHTML = `<strong>Anillos:</strong> ${textoAnillos}`;
+                card.appendChild(anillosP);
+                
+              
+                const habitableP = document.createElement('p');
+                let textoHabitable = "";
+                let claseCSS = "";
+
+                if (planeta.habitable === true) {
+                    textoHabitable = "¡SÍ! Potencial para la vida 🧬";
+                    claseCSS = "habitable-si";
+                } else {
+                    textoHabitable = "No es habitable (por ahora...) 🚫";
+                    claseCSS = "habitable-no";
+                }
+                habitableP.innerHTML = `<strong>Habitabilidad:</strong> <span class="${claseCSS}">${textoHabitable}</span>`;
+                card.appendChild(habitableP);
+
+                
+                if (planeta.nombre === "Tierra") {
+                    const continentesDiv = document.createElement('div');
+                    continentesDiv.classList.add('continente-seccion');
+                    continentesDiv.innerHTML = `<strong>Detalle: Continentes y Países 🗺️</strong><br>`;
+                    
+                    let tabla = ""; 
+                    
+                    for (i in planeta.continentes) {
+                      
+                        tabla += "<strong>" + planeta.continentes[i].nombre + "</strong><br/>"; 
+                        
+                        for (j in planeta.continentes[i].paises) {
+                            tabla += " - " + planeta.continentes[i].paises[j] + "<br/>";
+                        }
+                    }
+                    
+                    continentesDiv.innerHTML += tabla; 
+                    card.appendChild(continentesDiv);
+                }
+
+                listaJugadores.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+    "planeta": "Sistema Solar",
+    "Lista": [
+        {
+            "nombre": "Mercurio",
+            "numero": 1,
+            "tipo": "Rocoso",
+            "radio": 2.440,
+            "tiene anillos": false,
+            "habitable": false,
+            "caracteristica_especial": "El más cercano al Sol y el más pequeño."
+        },
+        {
+            "nombre": "Venus",
+            "numero": 2,
+            "tipo": "Rocoso",
+            "radio": 6.052,
+            "tiene anillos": false,
+            "habitable": false,
+            "caracteristica_especial": "El planeta más caliente debido a su efecto invernadero extremo."
+        },
+        {
+            "nombre": "Tierra",
+            "numero": 3,
+            "tipo": "Rocoso",
+            "continentes": [
+                {
+                    "nombre": "América",
+                    "paises": ["Argentina", "Uruguay", "Chile", "Perú"]
+                },
+                {
+                    "nombre": "Asia",
+                    "paises": ["Japón", "China", "India", "Rusia"]
+                }
+            ],
+            "radio": 6.371,
+            "tiene anillos": false,
+            "habitable": true,
+            "caracteristica_especial": "Único planeta conocido con vida."
+        },
+        {
+            "nombre": "Marte",
+            "numero": 4,
+            "tipo": "Rocoso",
+            "radio": 3.390,
+            "tiene anillos": false,
+            "habitable": false,
+            "caracteristica_especial": "Conocido como el Planeta Rojo, tiene el monte más alto del Sistema Solar."
+        },
+        {
+            "nombre": "Júpiter",
+            "numero": 5,
+            "tipo": "Gaseoso",
+            "radio": 69.911,
+            "tiene anillos": true,
+            "habitable": false,
+            "caracteristica_especial": "El planeta más grande; su Gran Mancha Roja es una tormenta persistente."
+        },
+        {
+            "nombre": "Saturno",
+            "numero": 6,
+            "tipo": "Gaseoso",
+            "radio": 58.232,
+            "tiene anillos": true,
+            "habitable": false,
+            "caracteristica_especial": "Famoso por sus extensos y visibles sistemas de anillos de hielo."
+        },
+        {
+            "nombre": "Urano",
+            "numero": 7,
+            "tipo": "Gigante de Hielo",
+            "radio": 25.362,
+            "tiene anillos": true,
+            "habitable": false,
+            "caracteristica_especial": "Gira de lado, casi 90° de inclinación axial."
+        },
+        {
+            "nombre": "Neptuno",
+            "numero": 8,
+            "tipo": "Gigante de Hielo",
+            "radio": 24.622,
+            "tiene anillos": true,
+            "habitable": false,
+            "caracteristica_especial": "El más lejano del Sol y con los vientos más rápidos del Sistema Solar."
+        }
+    ]
+}
